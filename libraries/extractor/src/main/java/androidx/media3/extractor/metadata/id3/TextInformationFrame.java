@@ -99,19 +99,6 @@ public final class TextInformationFrame extends Id3Frame {
           // Do nothing, invalid input.
         }
         break;
-      case "TPA":
-      case "TPOS":
-        String[] discNumbers = Util.split(values.get(0), "/");
-        try {
-          int discNumber = Integer.parseInt(discNumbers[0]);
-          @Nullable
-          Integer totalDiscCount =
-              discNumbers.length > 1 ? Integer.parseInt(discNumbers[1]) : null;
-          builder.setDiscNumber(discNumber).setTotalDiscCount(totalDiscCount);
-        } catch (NumberFormatException e) {
-          // Do nothing, invalid input.
-        }
-        break;
       case "TYE":
       case "TYER":
         try {
@@ -190,6 +177,21 @@ public final class TextInformationFrame extends Id3Frame {
           builder.setGenre(genre);
         }
         // Don't set a numeric genre that we don't recognize.
+        break;
+      case "TSST":
+        builder.setDiscSubtitle(values.get(0));
+        break;
+      case "TPA":
+      case "TPOS":
+        String[] discNumbers = Util.split(values.get(0), "/");
+        try {
+          int discNumber = Integer.parseInt(discNumbers[0]);
+          @Nullable
+          Integer totalDiscCount = discNumbers.length > 1 ? Integer.parseInt(discNumbers[1]) : null;
+          builder.setDiscNumber(discNumber).setTotalDiscCount(totalDiscCount);
+        } catch (NumberFormatException e) {
+          // Do nothing, invalid input.
+        }
         break;
       default:
         break;

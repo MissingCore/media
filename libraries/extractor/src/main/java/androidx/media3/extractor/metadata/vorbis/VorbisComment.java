@@ -78,6 +78,9 @@ public final class VorbisComment implements Metadata.Entry {
           builder.setTotalTrackCount(totalTracks);
         }
         break;
+      case "DISCSUBTITLE":
+        builder.setDiscSubtitle(value);
+        break;
       case "DISCNUMBER":
         String[] discNumbers = Util.split(value, "/");
         @Nullable Integer discNumber = Ints.tryParse(discNumbers[0]);
